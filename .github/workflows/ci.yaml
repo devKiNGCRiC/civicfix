@@ -47,13 +47,15 @@ jobs:
       - name: Check out the code
         uses: actions/checkout@v6
 
-      # 2. Install Node.js 24 (the same major version in all system)
-      #    "cache : npm" saves downloaded packages between runs,
+      # 2. Install Node.js, using the version written in .nvmrc.
+      #    One source of truth: changing .nvmrc updates the laptops
+      #    (via "nvm use") AND CI, so they can never drift apart.
+      #    "cache: npm" saves downloaded packages between runs,
       #    so later runs install faster.
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
 
       # 3. Install the exact package versions from package-lock.json.
