@@ -14,7 +14,21 @@
 	"observability": {
 		"enabled": true
 	},
-	"upload_source_maps": true
+	"upload_source_maps": true,
+	
+	// D1 database (Cloudflare's SQLite database)
+	"d1_databases": [
+		{
+			// The name used in code: c.env.DB
+			"binding": "DB",
+			// The database's name on Cloudflare
+			"database_name": "civicfix-db",
+			// The ID printed by "wrangler d1 create" (not a secret)
+			"database_id": "d60e1523-3ea1-4222-95df-c22cbcf92a13",
+			// The folder where Drizzle will write migration files
+			"migrations_dir": "drizzle"
+		}
+	]
 	/**
 	 * Smart Placement
 	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
