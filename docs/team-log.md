@@ -78,3 +78,19 @@ Newest entries go at the **bottom**.
 **Why:** The `Lint and Build` check is required by the `protect-main` ruleset.
 **Fix:** Closed PR #7 without merging and deleted the branch.
 **Lesson:** Lint passed but Build failed: ESLint does not check types, TypeScript does. That is why CI runs both.
+
+## 2026-12-03 — npm audit: what to fix and what to accept
+
+**Who:** Dev A · **Related:** #10, #11
+**What happened:** After installing Drizzle, `npm audit` reported 19 vulnerabilities (1 critical).
+**Why:** New advisories had been published since October, and drizzle-kit brought old esbuild copies.
+**Fix:** Checked live packages first with `npm audit --omit=dev` (only Hono, moderate). Ran the safe `npm audit fix` → live packages 0 vulnerabilities. Accepted the remaining dev-only advisories (esbuild via drizzle-kit, ws via Wrangler), because `--force` would downgrade them to old, breaking versions.
+**Lesson:** Never run `npm audit fix --force` blindly. Check `--omit=dev` first and read what each fix would install.
+
+## 2026-12-03 — Ubuntu used Node 18 after switching to zsh
+
+**Who:** Dev B · **Related:** #11, #12
+**What happened:** While reviewing PR #11, `npm install` showed many `EBADENGINE` warnings, Wrangler said it needs Node 22.12+, and Vite crashed with `styleText` not found.
+**Why:** The terminal had been switched from bash to zsh. The nvm lines were only in `~/.bashrc`, so zsh never loaded nvm and used Ubuntu's old `/usr/bin/node` (v18).
+**Fix:** Added the nvm lines to `~/.zshrc`, reopened the terminal, then `git restore .` to undo the lock-file changes made by old npm.
+**Lesson:** Each shell has its own startup file (bash → `~/.bashrc`, zsh → `~/.zshrc`). Added `.nvmrc`, `.npmrc` (`engine-strict=true`) and `"engines"` so a wrong Node version now fails immediately with one clear error.
